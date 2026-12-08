@@ -100,15 +100,14 @@ namespace SoEx.Transport.NATS
             await js.CreateEventStream<I>();
             INatsJSConsumer consumer = await js.CreateOrUpdateConsumerAsync(NatsSubject.For<I>(), new ConsumerConfig(_queueGroup) { MaxDeliver = _maxDeliveryAttempts });
 
+            int maxConcurrent = _binding.Config.MaxConcurrentMessages;
             using var consumerLost = CancellationTokenSource.CreateLinkedTokenSource(source.Token);
             var consumerOption = new NatsJSConsumeOpts()
             {
-                MaxMsgs = 1000,
+                MaxMsgs = maxConcurrent,
                 NotificationHandler = (notification, _) => OnNatsConsumerNotification(notification, consumerLost)
             };
 
-
-            int maxConcurrent = _binding.Config.MaxConcurrentMessages;
             using var slots = new SemaphoreSlim(maxConcurrent);
             try
             {
