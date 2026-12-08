@@ -32,7 +32,8 @@ namespace SoEx.Hosting.Extensions
             if (targetType.IsEnum)
                 return Enum.ToObject(targetType, value);
 
-
+            if(targetType == typeof(DateTime) && value is string dateTimeArgument)
+                return DateTime.Parse(dateTimeArgument, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
 
             TypeConverter converter = TypeDescriptor.GetConverter(targetType);
             if (converter.CanConvertFrom(value.GetType()))
