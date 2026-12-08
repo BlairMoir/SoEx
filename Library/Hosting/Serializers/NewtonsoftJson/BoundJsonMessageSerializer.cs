@@ -24,6 +24,8 @@ namespace SoEx.Hosting.Serializers.NewtonsoftJson
             {
                 TypeNameHandling = TypeNameHandling.Auto,
                 MetadataPropertyHandling = MetadataPropertyHandling.ReadAhead,
+                DateParseHandling =  DateParseHandling.None,
+                FloatParseHandling = FloatParseHandling.Decimal,
                 ContractResolver = new OperationContractResolver(declaredTypes, returnType),
                 SerializationBinder = new SerializationBinder(new KnownTypeRegistry(knownTypes)),
             };

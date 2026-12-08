@@ -11,6 +11,8 @@ namespace SoEx.Hosting.Serializers.NewtonsoftJson
         {
             TypeNameHandling = TypeNameHandling.All,
             MetadataPropertyHandling = MetadataPropertyHandling.ReadAhead,
+            DateParseHandling =  DateParseHandling.None,
+            FloatParseHandling = FloatParseHandling.Decimal,
             ContractResolver = new DefaultContractResolver { NamingStrategy = new CamelCaseNamingStrategy() },
         };
 
